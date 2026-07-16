@@ -1,0 +1,29 @@
+-- 1. DRIVERS TABLE
+CREATE TABLE drivers (
+    driver_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    license_number TEXT UNIQUE NOT NULL,
+    phone TEXT NOT NULL,
+    status TEXT DEFAULT 'Available' -- 'Available', 'On Trip', 'Off Duty'
+);
+
+-- 2. ROUTES TABLE
+CREATE TABLE routes (
+    route_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    route_number TEXT UNIQUE NOT NULL,
+    source TEXT NOT NULL,
+    destination TEXT NOT NULL,
+    fare REAL NOT NULL
+);
+
+-- 3. BUSES TABLE
+CREATE TABLE buses (
+    bus_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    plate_number TEXT UNIQUE NOT NULL,
+    capacity INTEGER NOT NULL,
+    status TEXT DEFAULT 'Active', -- 'Active', 'Maintenance', 'Retired'
+    current_route_id INTEGER,
+    current_driver_id INTEGER,
+    FOREIGN KEY (current_route_id) REFERENCES routes(route_id),
+    FOREIGN KEY (current_driver_id) REFERENCES drivers(driver_id)
+);
